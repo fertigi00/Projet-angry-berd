@@ -7,13 +7,31 @@
 #include "../Cyclone/src/contacts.cpp"
 #include "../Cyclone/include/core.h"
 #include "../Cyclone/include/particle.h"
-class Projectile
-{
-public:
-    void fire();
-    //particle.setMass(1.0f); // 1kg
-    //particle.setVelocity(0.0f, 0.0f, 10.0f); // 10m/s
-    //particle.setAcceleration(0.0f, 0.6f, 0.0f);
-    //particle.setDamping(0.90f);
-};
 
+#include "GameEntity.h"
+
+class Projectile : public GameEntity
+{
+protected:
+    cyclone::CollisionSphere sphere;
+
+public:
+    Projectile();
+    virtual ~Projectile() = default;
+
+    virtual void configurePhysics() = 0;
+
+    void fire(
+        const cyclone::Vector3& position,
+        const cyclone::Vector3& velocity
+    );
+
+    void draw() const override;
+
+    void registerPhysics() override;
+
+    cyclone::CollisionSphere* getSphere()
+    {
+        return &sphere;
+    }
+};

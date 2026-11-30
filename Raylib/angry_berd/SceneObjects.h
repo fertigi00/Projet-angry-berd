@@ -8,20 +8,13 @@
 #include <concepts>
 #include <type_traits>
 
+
 struct EntityId
 {
     std::size_t index;
     std::uint64_t generation;
 
     bool operator==(const EntityId&) const = default;
-};
-
-class GameEntity
-{
-public:
-    virtual ~GameEntity() = default;
-    void draw();
-
 };
 
 

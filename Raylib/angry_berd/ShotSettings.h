@@ -18,7 +18,7 @@ struct ShotSettings
 
     ProjectileKind projectileKind = ProjectileKind::Standard;
 
-    Vector3 initialVelocity()
+    Vector3 initialVelocity()  const
     {
         return Vector3{
             direction.x * speed,

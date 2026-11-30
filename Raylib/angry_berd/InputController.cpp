@@ -24,6 +24,9 @@ LauncherInput InputController::capture() const
         if (IsKeyDown(KEY_E))
             input.speedInput += 1.0f;
 
+        //input.isfirelive = IsKeyDown(KEY_SPACE);
+        //    Projectile fire();
+
     // Projectile selection
     input.selectStandard = IsKeyPressed(KEY_ONE);
     ProjectileKind projectileKind = ProjectileKind::Standard;
