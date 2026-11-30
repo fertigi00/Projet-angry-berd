@@ -5,10 +5,12 @@ class Menus
 {
 public:
 	void start();
-	void hub();
-	// faire des bouton 
+
+	
 private:
-	void getPosition();
+	int bouton;
+	void draw();
+
 
 
 };

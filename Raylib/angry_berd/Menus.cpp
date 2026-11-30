@@ -6,7 +6,4 @@ void Menus::start()
 
 }
 
-void Menus::hub()
-{
 
-}
