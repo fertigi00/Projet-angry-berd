@@ -1,7 +1,7 @@
 #pragma once
 #include "raylib.h"
 #include "InputController.h"
-#include "ICameraController.h"
+
 class cameraManager
 {
 public:
