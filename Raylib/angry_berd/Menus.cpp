@@ -6,7 +6,7 @@
 
 Menu::Menu(const std::vector<std::string>& opts)
     : options(opts), selectedIndex(0),
-    normalColor(RAYWHITE), selectedColor(YELLOW) {
+    normalColor(RAYWHITE), selectedColor(GREEN) {
     font = GetFontDefault();
 }
 

@@ -39,6 +39,7 @@ void Game::Run()
 	cameraManager cam({ 0,0,0 }, 10.0f);
 
 	Vector3 cubePosition = { 0.0f, 0.0f, 0.0f };
+	
 
                   // Limit cursor to relative movement inside the window
 
@@ -90,7 +91,9 @@ void Game::Run()
 				DrawGrid(10, 1.0f);
 
 				DrawCube(cubePosition, 2.0f, 2.0f, 2.0f, RED);
+			
 				DrawCubeWires(cubePosition, 2.0f, 2.0f, 2.0f, MAROON);
+				
 				cam.End();
 
 				DrawRectangle(10, 10, 320, 93, Fade(SKYBLUE, 0.5f));
