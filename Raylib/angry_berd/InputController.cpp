@@ -2,6 +2,7 @@
 #include "pch.h"
 #include "InputController.h"
 #include <iostream>
+
 LauncherInput InputController::capture() const
 {
     LauncherInput input;
@@ -24,15 +25,9 @@ LauncherInput InputController::capture() const
         if (IsKeyDown(KEY_E))
             input.speedInput += 1.0f;
          
-        if (IsKeyDown(KEY_SPACE))
-            input.fireisreal = true,
-            input.speedInput += 1.0f,
-            input.pitchInput += 1.0f,
-            input.yawInput += 1.0f,
-            std::cout << "shot" << std::endl;;
-
-        //input.isfirelive = IsKeyDown(KEY_SPACE);
-        //    Projectile fire();
+        
+       if(IsKeyDown(KEY_SPACE))
+            input.isfirelive = true;
 
     // Projectile selection
     input.selectStandard = IsKeyPressed(KEY_ONE);

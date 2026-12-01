@@ -5,6 +5,11 @@
 #include "Launcher.h"
 #include "raylib.h"
 #include "camera.h"
+#include "raylibconvert.h"
+#include <iostream>
+#include "StandardProjectile.h"
+#include "HeavyProjectile.h"
+
 
 void Game::Run()
 {
@@ -21,6 +26,7 @@ void Game::Run()
 	// Get firing information
 	ShotSettings shot = launcher.shotSettings();
 
+	std::vector<std::unique_ptr<Projectile>> projectiles;
 
 	Vector3 cubePosition = { 0.0f, 0.0f, 0.0f };
 
@@ -48,11 +54,26 @@ void Game::Run()
 		launcher.aim(input, deltaTime);
 
 		// Get firing information
-		ShotSettings shot = launcher.shotSettings();
-		const bool heavy = (shot.projectileKind == ProjectileKind::Heavy);
-		Vector3 velocity = shot.initialVelocity();
+		const ShotSettings shot = launcher.shotSettings();
+		for (const auto& p : projectiles) p->getBody()->integrate(deltaTime);
+
+		const bool isFiring = input.isfirelive;
+
+		if (isFiring )
+		{
+			std::cout << "YOUR DEAD" << std::endl;
+			if (shot.projectileKind == ProjectileKind::Heavy)
+				projectiles.push_back(std::make_unique<HeavyProjectile>(shot));  // make unique is interdi 
+			else
+				projectiles.push_back(std::make_unique<StandardProjectile>(shot)), std::cout << "YOUR DEAD???" << std::endl;  // make unique is interdi 
+
+		}
+
+		Vector3 velocity = toRaylib(shot.initialVelocity());
+
 		//see move
 		const Vector3 origine = { shot.origin.x, shot.origin.y, shot.origin.z };
+
 		const float draw = 0.5;
 		const float length = shot.speed * 0.4f;
 		const Vector3 tip = {
@@ -60,26 +81,32 @@ void Game::Run()
 		origine.y + shot.direction.y * length,
 		origine.z + shot.direction.z * length
 		};
+		const ::Vector3 launcherPos = toRaylib(shot.origin);
+		ClearBackground(RAYWHITE);
 
 		// drawing
 		cam.update();
 
 		BeginDrawing();
 
-		ClearBackground(RAYWHITE);
+		
 		//to SEE THE 3D
 		cam.Begin();
-
+		for (const auto& p : projectiles) p->draw(); // Draw the projectiles
 		DrawGrid(10, 1.0f);
+		//luncher
+		DrawGrid(20, 1.0);
+
+		DrawSphere(launcherPos, shot.projectileKind == ProjectileKind::Heavy ? 0.36f : 0.28f, shot.projectileKind == ProjectileKind::Heavy ? DARKPURPLE : BLUE);
+		DrawLine3D(launcherPos, tip, MAGENTA);
+		DrawSphere(tip, 0.1f, MAGENTA);
 
 		DrawCube(cubePosition, 2.0f, 2.0f, 2.0f, RED);
 		DrawCubeWires(cubePosition, 2.0f, 2.0f, 2.0f, MAROON);
-		//luncher
-		DrawGrid(20, 1.0);
-		DrawSphere(origine, heavy ? 0.36f : 0.28f, heavy ? DARKPURPLE : BLUE);
-		DrawLine3D(origine, tip, MAGENTA);
-		DrawSphere(tip, 0.1f, MAGENTA);
-		DrawCylinder(origine, draw, 1.0, 2.0, 30.0,  BLACK); // to draw cannon
+		
+
+		
+		/*DrawCylinder(origine, draw, 1.0, 2.0, 30.0,  BLACK);*/ // to draw cannon
 
 		cam.End();
 
@@ -91,11 +118,7 @@ void Game::Run()
 		DrawText(TextFormat("Azimut    : %.1f deg", launcher.getYaw()), 10, 10, 20, DARKGRAY);
 		DrawText(TextFormat("Elevation : %.1f deg", launcher.getPitch()), 10, 34, 20, DARKGRAY);
 		DrawText(TextFormat("Vitesse   : %.1f m/s", launcher.getSpeed()), 10, 58, 20, DARKGRAY);
-		DrawText(TextFormat("Projectile: %s", heavy ? "Heavy" : "Standard"), 10, 82, 20, DARKGRAY);
 		
-
-		
-
 
 		// end the frame and get ready for the next one  (display frame, poll input, etc...)
 		EndDrawing();

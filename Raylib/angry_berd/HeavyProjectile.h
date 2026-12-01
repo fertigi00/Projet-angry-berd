@@ -2,10 +2,16 @@
 
 #include "Projectile.h"
 
-class HeavyProjectile : public Projectile
+class HeavyProjectile final : public Projectile
 {
 public:
-    HeavyProjectile();
+    HeavyProjectile() { configurePhysics(); }
 
-    void configurePhysics() override;
+    explicit HeavyProjectile(const ShotSettings& settings)
+    {
+        configurePhysics();
+        fire(settings);
+    }
+
+    void configurePhysics() override { applyProfile(0.8f, 0.36f, DARKPURPLE); }
 };

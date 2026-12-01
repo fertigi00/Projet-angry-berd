@@ -17,14 +17,6 @@ struct EntityId
     bool operator==(const EntityId&) const = default;
 };
 
-class GameEntity
-{
-public:
-    virtual ~GameEntity() = default;
-    virtual void draw() = 0;
-
-};
-
 
 template<typename T, std::size_t Capacity>
 class ObjectPool

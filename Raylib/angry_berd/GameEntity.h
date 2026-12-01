@@ -2,6 +2,9 @@
 
 #include "pch.h"
 #include "../Cyclone/include/body.h"
+#include "../Cyclone/include/collide_fine.h"
+#include "../Cyclone/include/contacts.h"
+#include "../Cyclone/include/core.h"
 
 class GameEntity
 {

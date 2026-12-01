@@ -2,7 +2,6 @@
 #pragma once
 
 #include "ShotSettings.h"
-//#include "Projectile.h"
 #include "raylib.h"
 
 struct LauncherInput

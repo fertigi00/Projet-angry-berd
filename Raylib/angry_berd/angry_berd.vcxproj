@@ -170,6 +170,7 @@
     <ClInclude Include="Menus.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Projectile.h" />
+    <ClInclude Include="raylibconvert.h" />
     <ClInclude Include="SceneObjects.h" />
     <ClInclude Include="ShotSettings.h" />
     <ClInclude Include="StandardProjectile.h" />
@@ -179,7 +180,6 @@
     <ClCompile Include="angry_berd.cpp" />
     <ClCompile Include="FreeCamera.cpp" />
     <ClCompile Include="Game.cpp" />
-    <ClCompile Include="HeavyProjectile.cpp" />
     <ClCompile Include="InputController.cpp" />
     <ClCompile Include="Launcher.cpp" />
     <ClCompile Include="camera.cpp" />
@@ -192,7 +192,6 @@
     </ClCompile>
     <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="SceneObjects.cpp" />
-    <ClCompile Include="StandardProjectile.cpp" />
     <ClCompile Include="test.cpp" />
   </ItemGroup>
   <ItemGroup>

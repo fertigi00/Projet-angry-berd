@@ -1,6 +1,6 @@
 #pragma once
 
-#include "raylib.h"
+#include"../Cyclone/include/cyclone.h"
 
 enum class ProjectileKind
 {
@@ -10,17 +10,18 @@ enum class ProjectileKind
 
 struct ShotSettings
 {
-    Vector3 origin;
-    Vector3 direction;
+    cyclone::Vector3 origin;
+    cyclone::Vector3 direction;
 
     float speed = 8.0f;
+	const float length = speed * 0.4f;
     
 
     ProjectileKind projectileKind = ProjectileKind::Standard;
 
-    Vector3 initialVelocity()  const
+    cyclone::Vector3 initialVelocity()  const
     {
-        return Vector3{
+        return cyclone::Vector3{
             direction.x * speed,
             direction.y * speed,
             direction.z * speed
