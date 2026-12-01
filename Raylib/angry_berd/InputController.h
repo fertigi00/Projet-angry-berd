@@ -12,6 +12,7 @@ struct LauncherInput
 
     bool selectStandard = false;
     bool selectHeavy = false;
+    bool fireisreal = false;
 };
 
 class InputController

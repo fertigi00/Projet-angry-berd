@@ -20,7 +20,7 @@ class GameEntity
 {
 public:
     virtual ~GameEntity() = default;
-    void draw();
+    virtual void draw() = 0;
 
 };
 

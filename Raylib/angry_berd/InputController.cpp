@@ -23,6 +23,13 @@ LauncherInput InputController::capture() const
             input.speedInput -= 1.0f;
         if (IsKeyDown(KEY_E))
             input.speedInput += 1.0f;
+         
+        if (IsKeyDown(KEY_SPACE))
+            input.fireisreal = true,
+            input.speedInput += 1.0f,
+            input.pitchInput += 1.0f,
+            input.yawInput += 1.0f,
+            std::cout << "shot" << std::endl;;
 
     // Projectile selection
     input.selectStandard = IsKeyPressed(KEY_ONE);

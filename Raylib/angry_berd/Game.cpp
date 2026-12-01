@@ -16,9 +16,7 @@ void Game::Run()
 	// Inside your game loop:
 	float deltaTime = GetFrameTime();
 
-	LauncherInput input = inputController.capture();
-
-	launcher.aim(input, deltaTime);
+	
 
 	// Get firing information
 	ShotSettings shot = launcher.shotSettings();
@@ -55,7 +53,7 @@ void Game::Run()
 		Vector3 velocity = shot.initialVelocity();
 		//see move
 		const Vector3 origine = { shot.origin.x, shot.origin.y, shot.origin.z };
-		const float draw = 0.2;
+		const float draw = 0.5;
 		const float length = shot.speed * 0.4f;
 		const Vector3 tip = {
 		origine.x + shot.direction.x * length,
@@ -81,7 +79,7 @@ void Game::Run()
 		DrawSphere(origine, heavy ? 0.36f : 0.28f, heavy ? DARKPURPLE : BLUE);
 		DrawLine3D(origine, tip, MAGENTA);
 		DrawSphere(tip, 0.1f, MAGENTA);
-		DrawSphere(origine, draw ,BLACK); // to draw cannon
+		DrawCylinder(origine, draw, 1.0, 2.0, 30.0,  BLACK); // to draw cannon
 
 		cam.End();
 
