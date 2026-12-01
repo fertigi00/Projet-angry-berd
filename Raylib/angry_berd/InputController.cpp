@@ -31,6 +31,9 @@ LauncherInput InputController::capture() const
             input.yawInput += 1.0f,
             std::cout << "shot" << std::endl;;
 
+        //input.isfirelive = IsKeyDown(KEY_SPACE);
+        //    Projectile fire();
+
     // Projectile selection
     input.selectStandard = IsKeyPressed(KEY_ONE);
     ProjectileKind projectileKind = ProjectileKind::Standard;

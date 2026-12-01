@@ -2,59 +2,43 @@
 #include "Projectile.h"
 
 
-void fire()
+Projectile::Projectile()
 {
-	//// Find the first available round.
-	//AmmoRound* shot;
-	//for (shot = ammo; shot < ammo + ammoRounds; shot++)
-	//{
-	//	if (shot->type == UNUSED) break;
-	//}
-
-	//// If we didn't find a round, then exit - we can't fire.
-	//if (shot >= ammo + ammoRounds) return;
-
-	//// Set the properties of the particle
-	//switch (currentShotType)
-	//{
-	//case PISTOL:
-	//	shot->particle.setMass(2.0f); // 2.0kg
-	//	shot->particle.setVelocity(0.0f, 0.0f, 35.0f); // 35m/s
-	//	shot->particle.setAcceleration(0.0f, -1.0f, 0.0f);
-	//	shot->particle.setDamping(0.99f);
-	//	shot->type = PISTOL;
-	//	break;
-
-	//case ARTILLERY:
-	//	shot->particle.setMass(200.0f); // 200kg
-	//	shot->particle.setVelocity(0.0f, 30.0f, 40.0f); // 40m/s
-	//	shot->particle.setAcceleration(0.0f, -20.0f, 0.0f);
-	//	shot->particle.setDamping(0.99f);
-	//	shot->type = ARTILLERY;
-	//	break;
-
-	//case FIREBALL:
-	//	shot->particle.setMass(1.0f); // 1kg
-	//	shot->particle.setVelocity(0.0f, 0.0f, 10.0f); // 10m/s
-	//	shot->particle.setAcceleration(0.0f, 0.6f, 0.0f);
-	//	shot->particle.setDamping(0.90f);
-	//	shot->type = FIREBALL;
-	//	break;
-
-	//case LASER:
-	//	shot->particle.setMass(0.1f); // 0.1kg
-	//	shot->particle.setVelocity(0.0f, 0.0f, 100.0f); // 100m/s
-	//	shot->particle.setAcceleration(0.0f, 0.0f, 0.0f);
-	//	shot->particle.setDamping(0.99f);
-	//	shot->type = LASER;
-	//	break;
-	//}
-	//shot->particle.setPosition(0.0f, 1.5f, 0.0f);
-	//shot->startTime = TimingData::get().lastFrameTimestamp;
-	//shot->type = currentShotType;
-	//// Clear the forces in the particle accumulator.
-	//shot->particle.setAcceleration(cyclone::Vector3());
-	//shot->particle.clearAccumulator();
-
+    sphere.body = &body;
 }
 
+void Projectile::fire(
+    const cyclone::Vector3& position,
+    const cyclone::Vector3& velocity)
+{
+    body.setPosition(position);
+    body.setVelocity(velocity);
+    body.setRotation(0, 0, 0);
+
+    body.setAwake(true);
+    body.setCanSleep(true);
+
+    body.calculateDerivedData();
+
+    sphere.body = &body;
+    sphere.calculateInternals();
+}
+
+void Projectile::draw() const
+{
+    cyclone::Vector3 position = body.getPosition();
+
+    ::Vector3 renderPosition = {
+        position.x,
+        position.y,
+        position.z
+    };
+}
+
+void Projectile::registerPhysics()
+{
+    sphere.body = &body;
+
+    body.calculateDerivedData();
+    sphere.calculateInternals();
+}

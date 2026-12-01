@@ -8,6 +8,7 @@
 #include <concepts>
 #include <type_traits>
 
+
 struct EntityId
 {
     std::size_t index;

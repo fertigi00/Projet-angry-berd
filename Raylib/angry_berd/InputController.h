@@ -2,6 +2,7 @@
 #pragma once
 
 #include "ShotSettings.h"
+//#include "Projectile.h"
 #include "raylib.h"
 
 struct LauncherInput
@@ -12,7 +13,7 @@ struct LauncherInput
 
     bool selectStandard = false;
     bool selectHeavy = false;
-    bool fireisreal = false;
+    bool isfirelive = false;
 };
 
 class InputController
