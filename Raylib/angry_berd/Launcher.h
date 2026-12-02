@@ -1,8 +1,8 @@
 
 #pragma once
 
-#include "ShotSettings.h"
 #include "InputController.h"
+#include "../Cyclone/include/core.h"
 
 class Launcher
 {
@@ -11,7 +11,7 @@ private:
     float pitch = 5.0f;
     float speed = 8.0f;
 
-    cyclone::Vector3 origin{ 0.0f, 0.0f, 0.0f };
+    cyclone::Vector3 origin{ -8.0f, 0.0f, 0.0f };
 
     ProjectileKind projectileKind =
         ProjectileKind::Standard;
@@ -19,7 +19,6 @@ private:
     cyclone::Vector3 calculateDirection() const;
 
 public:
-    /*void aim(const LauncherInput& input, float deltaTime);*/
 
     ShotSettings shotSettings() const;
 

@@ -8,6 +8,7 @@
 #include <concepts>
 #include <type_traits>
 
+
 struct EntityId
 {
     std::size_t index;
@@ -16,11 +17,6 @@ struct EntityId
     bool operator==(const EntityId&) const = default;
 };
 
-class GameEntity
-{
-public:
-    virtual ~GameEntity() = default;
-};
 
 template<typename T, std::size_t Capacity>
 class ObjectPool
@@ -128,6 +124,21 @@ public:
         }
     }
 
+    // LIVE COUNT
+    std::size_t liveCount() const
+    {
+        std::size_t count = 0;
+
+        for (const Slot& slot : slots)
+        {
+            if (slot.object)
+                ++count;
+        }
+
+        return count;
+    }
+
+    // CAPACITY
     static constexpr std::size_t capacity()
     {
         return Capacity;

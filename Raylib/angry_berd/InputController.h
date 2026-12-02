@@ -12,12 +12,11 @@ struct LauncherInput
 
     bool selectStandard = false;
     bool selectHeavy = false;
+    bool isfirelive = false;
 };
 
 class InputController
 {
 public:
     LauncherInput capture() const;
-    /** Handle a keypress. */
-    void key(unsigned char key);
 };

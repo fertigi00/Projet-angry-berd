@@ -1,6 +1,7 @@
 
 #include "pch.h"
 #include "InputController.h"
+#include <iostream>
 
 LauncherInput InputController::capture() const
 {
@@ -10,37 +11,30 @@ LauncherInput InputController::capture() const
     if (IsKeyDown(KEY_A))
         input.yawInput -= 1.0f;
 
-    if (IsKeyDown(KEY_D))
-        input.yawInput += 1.0f;
+        if (IsKeyDown(KEY_D))
+            input.yawInput += 1.0f;
 
     // Elevation
-    if (IsKeyDown(KEY_S))
-        input.pitchInput -= 1.0f;
-
-    if (IsKeyDown(KEY_W))
-        input.pitchInput += 1.0f;
-
+        if (IsKeyDown(KEY_S))
+            input.pitchInput -= 1.0f;
+        if (IsKeyDown(KEY_W))
+            input.pitchInput += 1.0f;
     // Speed
-    if (IsKeyDown(KEY_Q))
-        input.speedInput -= 1.0f;
-
-    if (IsKeyDown(KEY_E))
-        input.speedInput += 1.0f;
+        if (IsKeyDown(KEY_Q))
+            input.speedInput -= 1.0f;
+        if (IsKeyDown(KEY_E))
+            input.speedInput += 1.0f;
+         
+        
+       if(IsKeyDown(KEY_SPACE))
+            input.isfirelive = true;
 
     // Projectile selection
     input.selectStandard = IsKeyPressed(KEY_ONE);
+    ProjectileKind projectileKind = ProjectileKind::Standard;
+
     input.selectHeavy = IsKeyPressed(KEY_TWO);
+     projectileKind = ProjectileKind::Heavy;
 
     return input;
-
-    /*void InputController::key(unsigned char key)
-    {
-        switch (key)
-        {
-        case '1': currentShotType = PISTOL; break;
-        case '2': currentShotType = ARTILLERY; break;
-        case '3': currentShotType = FIREBALL; break;
-        case '4': currentShotType = LASER; break;
-        }
-    }*/
 }

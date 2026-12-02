@@ -5,13 +5,15 @@
 #include "Launcher.h"
 #include "raylib.h"
 #include "camera.h"
+#include "raylibconvert.h"
+#include <iostream>
+#include "StandardProjectile.h"
+#include "HeavyProjectile.h"
 #include "Menus.h"
 
 
 void Game::Run()
 {
-	/*test t;
-	//t.tzesrt();*/
 	InputController inputController;
 	Launcher launcher;
 	GameState currentState = STATE_MENU;
@@ -21,15 +23,16 @@ void Game::Run()
 	// Inside your game loop:
 	float deltaTime = GetFrameTime();
 
-	LauncherInput input = inputController.capture();
-
-	launcher.aim(input, deltaTime);
+	
 
 	// Get firing information
 	ShotSettings shot = launcher.shotSettings();
 
+	std::vector<std::unique_ptr<Projectile>> projectiles;
 
+	Vector3 cubePosition = { 0.0f, 0.0f, 0.0f };
 
+	
 	// Tell the window to use vsync and work on high DPI displays
 	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 
@@ -48,7 +51,45 @@ void Game::Run()
 	// game loop
 	while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
 	{
-	
+
+		float deltaTime = GetFrameTime();
+
+		LauncherInput input = inputController.capture();
+
+		launcher.aim(input, deltaTime);
+
+		// Get firing information
+		const ShotSettings shot = launcher.shotSettings();
+		for (const auto& p : projectiles) p->getBody()->integrate(deltaTime);
+
+		const bool isFiring = input.isfirelive;
+
+		if (isFiring )
+		{
+			std::cout << "YOUR DEAD" << std::endl;
+			if (shot.projectileKind == ProjectileKind::Heavy)
+				projectiles.push_back(std::make_unique<HeavyProjectile>(shot));  // make unique is interdi 
+			else
+				projectiles.push_back(std::make_unique<StandardProjectile>(shot)), std::cout << "YOUR DEAD???" << std::endl;  // make unique is interdi 
+
+		}
+
+		Vector3 velocity = toRaylib(shot.initialVelocity());
+
+		//see move
+		const Vector3 origine = { shot.origin.x, shot.origin.y, shot.origin.z };
+
+		const float draw = 0.5;
+		const float length = shot.speed * 0.4f;
+		const Vector3 tip = {
+		origine.x + shot.direction.x * length,
+		origine.y + shot.direction.y * length,
+		origine.z + shot.direction.z * length
+		};
+		const ::Vector3 launcherPos = toRaylib(shot.origin);
+		ClearBackground(RAYWHITE);
+
+		// drawing
 		cam.update();
 
 		BeginDrawing();
@@ -88,6 +129,9 @@ void Game::Run()
 				BeginDrawing();
 				cam.Begin();
 
+		DrawSphere(launcherPos, shot.projectileKind == ProjectileKind::Heavy ? 0.36f : 0.28f, shot.projectileKind == ProjectileKind::Heavy ? DARKPURPLE : BLUE);
+		DrawLine3D(launcherPos, tip, MAGENTA);
+		DrawSphere(tip, 0.1f, MAGENTA);
 				DrawPlane({ 0.0f, 0.0f, 0.0f }, { 20.0f, 20.0f }, GREEN);
 				DrawGrid(10, 1.0f);
 
