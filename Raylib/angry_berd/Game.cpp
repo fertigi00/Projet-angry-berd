@@ -30,7 +30,7 @@ void Game::Run()
 
 	std::vector<std::unique_ptr<Projectile>> projectiles;
 
-	Vector3 cubePosition = { 0.0f, 0.0f, 0.0f };
+
 
 	
 	// Tell the window to use vsync and work on high DPI displays
@@ -41,7 +41,7 @@ void Game::Run()
 
 	cameraManager cam({ 0,0,0 }, 10.0f);
 
-	Vector3 cubePosition = { 0.0f, 0.0f, 0.0f };
+	Vector3 cubePosition = { 0.0f, 10.0f, 0.0f };
 	
 
                   // Limit cursor to relative movement inside the window
