@@ -7,7 +7,7 @@
 #include <utility>
 #include <concepts>
 #include <type_traits>
-
+#include "GameEntity.h"
 
 struct EntityId
 {
@@ -19,7 +19,7 @@ struct EntityId
 
 
 template<typename T, std::size_t Capacity>
-class ObjectPool
+class ObjectPool : public GameEntity
 {
 private:
 
@@ -42,8 +42,8 @@ private:
 public:
 
     // CREATE
-    template<typename... Args>
-    std::optional<EntityId> create(Args&&... args)
+    template<typename>
+    std::optional<EntityId> create()
     {
         for (std::size_t i = 0; i < Capacity; ++i)
         {
@@ -52,7 +52,7 @@ public:
             if (!slot.object)
             {
                 slot.object.emplace(
-                    std::forward<Args>(args)...
+                    std::forward
                 );
 
                 return EntityId{ i, slot.generation };
