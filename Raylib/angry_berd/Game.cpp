@@ -88,6 +88,7 @@ void Game::Run()
 				BeginDrawing();
 				cam.Begin();
 
+				DrawPlane({ 0.0f, 0.0f, 0.0f }, { 20.0f, 20.0f }, GREEN);
 				DrawGrid(10, 1.0f);
 
 				DrawCube(cubePosition, 2.0f, 2.0f, 2.0f, RED);

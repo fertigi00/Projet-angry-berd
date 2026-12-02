@@ -160,6 +160,7 @@
   <ItemGroup>
     <ClInclude Include="Bouton.h" />
     <ClInclude Include="camera.h" />
+    <ClInclude Include="Colision.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="InputController.h" />
@@ -173,6 +174,7 @@
   <ItemGroup>
     <ClCompile Include="angry_berd.cpp" />
     <ClCompile Include="Bouton.cpp" />
+    <ClCompile Include="Colision.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="InputController.cpp" />
     <ClCompile Include="Launcher.cpp" />
