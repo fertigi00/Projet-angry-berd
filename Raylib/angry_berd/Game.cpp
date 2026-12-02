@@ -6,6 +6,7 @@
 #include "raylib.h"
 #include "camera.h"
 #include "raylibconvert.h"
+#include "SceneObjects.h"
 #include <iostream>
 #include "StandardProjectile.h"
 #include "HeavyProjectile.h"
@@ -30,19 +31,21 @@ void Game::Run()
 
 	std::vector<std::unique_ptr<Projectile>> projectiles;
 
-
+	 
 
 	
 	// Tell the window to use vsync and work on high DPI displays
 	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 
 	// Create the window and OpenGL context
-	InitWindow(screenWidth, screenHeight, "raylib [core] example - 3d camera free");
+	InitWindow(screenWidth, screenHeight, "Andry bird - 3d camera free");
 
 	cameraManager cam({ 0,0,0 }, 10.0f);
 
 	Vector3 cubePosition = { 0.0f, 10.0f, 0.0f };
 	
+	/*ObjectPool<Vector3, 2> cubePool;
+	cubePool.create({ 0.0f, 10.0f, 0.0f });*/
 
                   // Limit cursor to relative movement inside the window
 
@@ -101,25 +104,19 @@ void Game::Run()
 			if (IsKeyPressed(KEY_ENTER)) {
 				if (menu.GetSelectedOption() == "Jouer") {
 					currentState = STATE_GAME; 
-
-		
-
-
 				}
 				else if (menu.GetSelectedOption() == "Quitter") {
 					break;
 				}
-		}
+			}
 		
 
-
-		
 		menu.Draw(screenWidth, screenHeight);
 		// end the frame and get ready for the next one  (display frame, poll input, etc...)
 		EndDrawing();
 		
-	}
-			else if (currentState == STATE_GAME) {
+		}
+		else if (currentState == STATE_GAME) {
 				// Ici, on met la logique du jeu
 				if (IsKeyPressed(KEY_ESCAPE)) {
 					currentState = STATE_MENU; // Retour au menu
