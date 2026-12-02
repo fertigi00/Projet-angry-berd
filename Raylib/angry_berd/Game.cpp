@@ -61,11 +61,10 @@ void Game::Run()
 
 		if (isFiring )
 		{
-			std::cout << "YOUR DEAD" << std::endl;
 			if (shot.projectileKind == ProjectileKind::Heavy)
 				projectiles.push_back(std::make_unique<HeavyProjectile>(shot));  // make unique is interdi 
 			else
-				projectiles.push_back(std::make_unique<StandardProjectile>(shot)), std::cout << "YOUR DEAD???" << std::endl;  // make unique is interdi 
+				projectiles.push_back(std::make_unique<StandardProjectile>(shot));  // make unique is interdi 
 
 		}
 
