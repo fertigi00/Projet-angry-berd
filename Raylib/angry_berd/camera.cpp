@@ -5,10 +5,10 @@ cameraManager::cameraManager(Vector3 tgt, float dist)
     : target(tgt), distance(dist), horizontal(0.0f), vertical(0.3f),
     zoomSpeed(2.0f), rotateSpeed(0.01f)
 {
-    // Configuration de la caméra Raylib
-    Camera.position = { 0, 0, dist };   // Position initiale
-    Camera.target = target;           // Cible
-    Camera.up = { 0, 1, 0 };            // Axe vertical
+    // paramettre de la caméra Raylib
+    Camera.position = { 0, 0, dist };   
+    Camera.target = target;          
+    Camera.up = { 0, 1, 0 };          
     Camera.fovy = 60.0f;              // Champ de vision
     Camera.projection = CAMERA_PERSPECTIVE;
 }
@@ -16,17 +16,17 @@ cameraManager::cameraManager(Vector3 tgt, float dist)
 void cameraManager::update(){
 
     if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
-        horizontal += GetMouseDelta().x * rotateSpeed; // Rotation horizontale
-        vertical += GetMouseDelta().y * rotateSpeed; // Rotation verticale
+        horizontal += GetMouseDelta().x * rotateSpeed; 
+        vertical += GetMouseDelta().y * rotateSpeed; 
     }
 
     // Limite la rotation verticale pour éviter les retournements
-    //vertical< = Clamp(vertical, -1.4f, 1.4f);
+
     if (vertical > -1.4f)
     if (vertical < 1.4f)
-    // Zoom avec la molette
+
     distance -= GetMouseWheelMove() * zoomSpeed;
-    //distance = Clamp(distance, 2.0f, 50.0f); // Limite du zoom
+
     if (distance > 2.0f)
     if (distance < 50.0f)
     // Calcul de la position orbitale (sphère autour de la cible)
