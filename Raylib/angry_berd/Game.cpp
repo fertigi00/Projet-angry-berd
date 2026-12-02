@@ -66,11 +66,10 @@ void Game::Run()
 
 		if (isFiring )
 		{
-			std::cout << "YOUR DEAD" << std::endl;
 			if (shot.projectileKind == ProjectileKind::Heavy)
 				projectiles.push_back(std::make_unique<HeavyProjectile>(shot));  // make unique is interdi 
 			else
-				projectiles.push_back(std::make_unique<StandardProjectile>(shot)), std::cout << "YOUR DEAD???" << std::endl;  // make unique is interdi 
+				projectiles.push_back(std::make_unique<StandardProjectile>(shot));  // make unique is interdi 
 
 		}
 
@@ -128,6 +127,7 @@ void Game::Run()
 				DisableCursor();
 				BeginDrawing();
 				cam.Begin();
+				for (const auto& p : projectiles) p->draw(); // Draw the projectiles
 
 		DrawSphere(launcherPos, shot.projectileKind == ProjectileKind::Heavy ? 0.36f : 0.28f, shot.projectileKind == ProjectileKind::Heavy ? DARKPURPLE : BLUE);
 		DrawLine3D(launcherPos, tip, MAGENTA);
@@ -154,3 +154,7 @@ void Game::Run()
 	// destroy the window and cleanup the OpenGL context
 	CloseWindow();
 }
+
+
+
+
