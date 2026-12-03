@@ -35,5 +35,7 @@
     <ClInclude Include="test.h" />
     <ClInclude Include="TrajectoryPredictor.h" />
     <ClInclude Include="Block.h" />
+    <ClInclude Include="ObjectPool.h" />
+    <ClInclude Include="EntityId.h" />
   </ItemGroup>
 </Project>

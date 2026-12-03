@@ -1,148 +1,59 @@
 #pragma once
-#include "pch.h"
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <optional>
-#include <utility>
 #include <concepts>
+#include <memory>
 #include <type_traits>
 #include "GameEntity.h"
+#include "ObjectPool.h"
 
-struct EntityId
+template<typename T>
+concept ConcreteEntity =
+std::derived_from<T, GameEntity> &&
+!std::is_abstract_v<T>&&
+std::default_initializable<T>;
+
+template<std::size_t Capacity>
+class SceneObjects
 {
-    std::size_t index;
-    std::uint64_t generation;
-
-    bool operator==(const EntityId&) const = default;
-};
-
-
-template<typename T, std::size_t Capacity>
-class ObjectPool : public GameEntity
-{
-private:
-
-    struct Slot
-    {
-        std::optional<T> object;
-        std::uint64_t generation = 1;
-    };
-
-    std::array<Slot, Capacity> slots{};
-
-    void increaseGeneration(Slot& slot)
-    {
-        ++slot.generation;
-
-        if (slot.generation == 0)
-            ++slot.generation;
-    }
+    ObjectPool<std::unique_ptr<GameEntity>, Capacity> pool;
 
 public:
+    SceneObjects() = default;
+    ~SceneObjects() { clear(); }
 
-    // CREATE
-    template<typename>
-    std::optional<EntityId> create()
+    template<ConcreteEntity T>
+    std::optional<EntityId> createEntity()
     {
-        for (std::size_t i = 0; i < Capacity; ++i)
-        {
-            Slot& slot = slots[i];
-
-            if (!slot.object)
-            {
-                slot.object.emplace(
-                    std::forward
-                );
-
-                return EntityId{ i, slot.generation };
-            }
-        }
-
-        return std::nullopt;
+        auto id = pool.create(std::make_unique<T>());
+        if (id)
+            get(*id)->registerPhysics();
+        return id;
     }
 
-    // GET
-    T* get(EntityId id)
+    GameEntity* get(EntityId id)
     {
-        if (id.generation == 0 || id.index >= Capacity)
-            return nullptr;
-
-        Slot& slot = slots[id.index];
-
-        if (!slot.object)
-            return nullptr;
-
-        if (slot.generation != id.generation)
-            return nullptr;
-
-        return &(*slot.object);
+        auto* owner = pool.get(id);
+        return owner ? owner->get() : nullptr;
     }
 
-    // DESTROY
     bool destroy(EntityId id)
     {
-        if (get(id) == nullptr)
+        GameEntity* entity = get(id);
+        if (!entity)
             return false;
 
-        Slot& slot = slots[id.index];
-
-        slot.object.reset();
-        increaseGeneration(slot);
-
-        return true;
+        entity->unregisterPhysics();    // before deletion
+        return pool.destroy(id);
     }
 
-    // FOREACH
     template<typename Function>
-    void forEach(Function&& function)
+    void forEach(Function function)
     {
-        for (std::size_t i = 0; i < Capacity; ++i)
-        {
-            Slot& slot = slots[i];
-
-            if (slot.object)
-            {
-                function(
-                    EntityId{ i, slot.generation },
-                    *slot.object
-                );
-            }
-        }
+        pool.forEach([&](EntityId id, auto& owner) { function(id, *owner); });
     }
 
-    // CLEAR
     void clear()
     {
-        for (Slot& slot : slots)
-        {
-            if (slot.object)
-            {
-                slot.object.reset();
-                increaseGeneration(slot);
-            }
-        }
-    }
-
-    // LIVE COUNT
-    std::size_t liveCount() const
-    {
-        std::size_t count = 0;
-
-        for (const Slot& slot : slots)
-        {
-            if (slot.object)
-                ++count;
-        }
-
-        return count;
-    }
-
-    // CAPACITY
-    static constexpr std::size_t capacity()
-    {
-        return Capacity;
+        
+        pool.clear();
     }
 };
-
-
