@@ -66,51 +66,35 @@ void Game::Run()
 
 		// Get firing information
 		const ShotSettings shot = launcher.shotSettings();
-		cubeVelocity.y -= 9.81f * deltaTime;
-		cubePosition.x += cubeVelocity.x * deltaTime;
-		cubePosition.y += cubeVelocity.y * deltaTime;
-		cubePosition.z += cubeVelocity.z * deltaTime;
-
-		if (collision.IsCollidingWithGround(cubePosition, cubeHalfSize.y))
+		for (const auto& p : projectiles)
 		{
-			collision.ResolveGroundCollision(cubePosition, cubeHalfSize.y);
-			cubeVelocity.y = 0.0f;
-		}
+			cyclone::RigidBody* body = p->getBody();
+			body->integrate(deltaTime);
 
-		for (auto projectile = projectiles.begin(); projectile != projectiles.end();)
-		{
-			Projectile* currentProjectile = projectile->get();
-			currentProjectile->getBody()->integrate(deltaTime);
+			const cyclone::real radius = p->getSphere()->radius;
+			cyclone::Vector3 pos = body->getPosition();
 
-			const cyclone::Vector3 projectilePosition = currentProjectile->getBody()->getPosition();
-			const Vector3 projectilePositionRaylib = toRaylib(projectilePosition);
-			const float projectileRadius = static_cast<float>(currentProjectile->getSphere()->radius);
+			const bool overFloor = pos.x >= -10 && pos.x <= 10 &&
+				pos.z >= -10 && pos.z <= 10;
 
-			if (collision.IsCollidingWithGround(projectilePositionRaylib, projectileRadius))
+			if (overFloor && pos.y < radius)
 			{
-				Vector3 correctedPosition = projectilePositionRaylib;
-				collision.ResolveGroundCollision(correctedPosition, projectileRadius);
-				currentProjectile->getBody()->setPosition(cyclone::Vector3{
-					correctedPosition.x, correctedPosition.y, correctedPosition.z
-				});
-				currentProjectile->getBody()->setVelocity(0.0f, 0.0f, 0.0f);
-				currentProjectile->getBody()->setAwake(false);
-				++projectile;
-				continue;
+				pos.y = radius;
+				body->setPosition(pos);
+
+				cyclone::Vector3 vel = body->getVelocity();
+				if (vel.y < 0)
+				{
+					vel.y = -vel.y * static_cast<cyclone::real>(0.5);   // bounce
+					if (vel.y < 0.5f) vel.y = 0;
+					vel.x *= static_cast<cyclone::real>(0.9);           // friction
+					vel.z *= static_cast<cyclone::real>(0.9);
+					body->setVelocity(vel);
+				}
 			}
 
-			if (collision.IsSphereCollidingWithCube(
-				projectilePositionRaylib, projectileRadius, cubePosition, cubeHalfSize))
-			{
-				const cyclone::Vector3 projectileVelocity = currentProjectile->getBody()->getVelocity();
-				cubeVelocity.x += static_cast<float>(projectileVelocity.x) * 0.25f;
-				cubeVelocity.y += static_cast<float>(projectileVelocity.y) * 0.25f;
-				cubeVelocity.z += static_cast<float>(projectileVelocity.z) * 0.25f;
-				projectile = projectiles.erase(projectile);
-				continue;
-			}
-
-			++projectile;
+			body->calculateDerivedData();
+			p->getSphere()->calculateInternals();   // keep the collider up to date
 		}
 
 		const bool isFiring = input.isfirelive;
@@ -179,7 +163,7 @@ void Game::Run()
 				BeginDrawing();
 				cam.Begin();
 				for (const auto& p : projectiles) p->draw(); // Draw the projectiles
-
+				
 		DrawSphere(launcherPos, shot.projectileKind == ProjectileKind::Heavy ? 0.36f : 0.28f, shot.projectileKind == ProjectileKind::Heavy ? DARKPURPLE : BLUE);
 		DrawLine3D(launcherPos, tip, MAGENTA);
 		DrawSphere(tip, 0.1f, MAGENTA);
