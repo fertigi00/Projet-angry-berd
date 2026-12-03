@@ -166,6 +166,7 @@
     <ClInclude Include="Bouton.h" />
     <ClInclude Include="camera.h" />
     <ClInclude Include="Colision.h" />
+    <ClInclude Include="EntityId.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameEntity.h" />
@@ -174,6 +175,7 @@
     <ClInclude Include="InputController.h" />
     <ClInclude Include="Launcher.h" />
     <ClInclude Include="Menus.h" />
+    <ClInclude Include="ObjectPool.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Projectile.h" />
     <ClInclude Include="raylibconvert.h" />

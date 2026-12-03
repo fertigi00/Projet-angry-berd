@@ -11,6 +11,7 @@
 #include "HeavyProjectile.h"
 #include "Menus.h"
 #include "Colision.h"
+#include "Block.h"
 
 
 void Game::Run()
@@ -43,9 +44,10 @@ void Game::Run()
 
 	cameraManager cam({ 0,0,0 }, 10.0f);
 
-	Vector3 cubePosition = { 0.0f, 1.0f, 0.0f };
-	Vector3 cubeVelocity = { 0.0f, 0.0f, 0.0f };
-	const Vector3 cubeHalfSize = { 1.0f, 1.0f, 1.0f };
+	SceneObjects<64> scene;
+
+	if (!scene.createEntity<CubeEntity>())
+		std::cout << "Scene is full\n";
 	
 
                   // Limit cursor to relative movement inside the window
@@ -184,9 +186,7 @@ void Game::Run()
 				DrawPlane({ 0.0f, 0.0f, 0.0f }, { 20.0f, 20.0f }, GREEN);
 				DrawGrid(10, 1.0f);
 
-				DrawCube(cubePosition, 2.0f, 2.0f, 2.0f, RED);
-			
-				DrawCubeWires(cubePosition, 2.0f, 2.0f, 2.0f, MAROON);
+				scene.forEach([](EntityId, GameEntity& entity) { entity.draw(); });
 				
 				cam.End();
 
