@@ -8,7 +8,7 @@ class CubeEntity : public GameEntity
 public:
     CubeEntity()
     {
-        body.setPosition(0.0f, 10.0f, 0.0f);
+        body.setPosition(0.0f, 5.0f, 0.0f);
     }
 
     void draw() const override

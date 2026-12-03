@@ -65,7 +65,36 @@ void Game::Run()
 
 		// Get firing information
 		const ShotSettings shot = launcher.shotSettings();
-		for (const auto& p : projectiles) p->getBody()->integrate(deltaTime);
+		for (const auto& p : projectiles)
+		{
+			cyclone::RigidBody* body = p->getBody();
+			body->integrate(deltaTime);
+
+			const cyclone::real radius = p->getSphere()->radius;
+			cyclone::Vector3 pos = body->getPosition();
+
+			const bool overFloor = pos.x >= -10 && pos.x <= 10 &&
+				pos.z >= -10 && pos.z <= 10;
+
+			if (overFloor && pos.y < radius)
+			{
+				pos.y = radius;
+				body->setPosition(pos);
+
+				cyclone::Vector3 vel = body->getVelocity();
+				if (vel.y < 0)
+				{
+					vel.y = -vel.y * static_cast<cyclone::real>(0.5);   // bounce
+					if (vel.y < 0.5f) vel.y = 0;
+					vel.x *= static_cast<cyclone::real>(0.9);           // friction
+					vel.z *= static_cast<cyclone::real>(0.9);
+					body->setVelocity(vel);
+				}
+			}
+
+			body->calculateDerivedData();
+			p->getSphere()->calculateInternals();   // keep the collider up to date
+		}
 
 		const bool isFiring = input.isfirelive;
 
@@ -127,7 +156,7 @@ void Game::Run()
 				BeginDrawing();
 				cam.Begin();
 				for (const auto& p : projectiles) p->draw(); // Draw the projectiles
-
+				
 		DrawSphere(launcherPos, shot.projectileKind == ProjectileKind::Heavy ? 0.36f : 0.28f, shot.projectileKind == ProjectileKind::Heavy ? DARKPURPLE : BLUE);
 		DrawLine3D(launcherPos, tip, MAGENTA);
 		DrawSphere(tip, 0.1f, MAGENTA);
