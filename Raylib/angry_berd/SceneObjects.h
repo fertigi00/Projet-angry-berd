@@ -40,8 +40,7 @@ public:
         GameEntity* entity = get(id);
         if (!entity)
             return false;
-
-        entity->unregisterPhysics();    // before deletion
+   
         return pool.destroy(id);
     }
 
