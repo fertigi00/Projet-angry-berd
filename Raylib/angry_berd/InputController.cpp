@@ -26,7 +26,7 @@ LauncherInput InputController::capture() const
             input.speedInput += 1.0f;
          
         
-       if(IsKeyDown(KEY_SPACE))
+       if(IsKeyPressed(KEY_SPACE))
             input.isfirelive = true;
 
     // Projectile selection
