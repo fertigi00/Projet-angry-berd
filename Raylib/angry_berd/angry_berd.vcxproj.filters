@@ -37,5 +37,9 @@
     <ClInclude Include="Block.h" />
     <ClInclude Include="ObjectPool.h" />
     <ClInclude Include="EntityId.h" />
+    <ClInclude Include="PhysicsWorld.h" />
+    <ClInclude Include="PillarBlock.h" />
+    <ClInclude Include="CubeBlock.h" />
+    <ClInclude Include="LevelBuilder.h" />
   </ItemGroup>
 </Project>
