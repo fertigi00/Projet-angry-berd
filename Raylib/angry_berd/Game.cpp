@@ -14,6 +14,7 @@
 #include "LevelBuilder.h"
 #include "TrajectoryPredictor.h"
 #include "DamageSystem.h"
+#include "Colision.h"
 
 void Game::Run()
 {
@@ -25,6 +26,7 @@ void Game::Run()
 	const int screenHeight = 450;
 
 	std::vector<std::unique_ptr<Projectile>> projectiles;
+	Colision collision;
 
 	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 	InitWindow(screenWidth, screenHeight, "Andry bird - 3d camera free");
@@ -34,6 +36,9 @@ void Game::Run()
 	// ---- create the level (once, before the loop) ----
 	PhysicsWorld world;          // declared first: must outlive the blocks
 	SceneObjects<64> scene;
+
+	if (!LevelBuilder::buildPillarCube(scene, world))
+		std::cout << "Level could not be built\n";
 
 	if (!LevelBuilder::buildPillarCube(scene, world))
 		std::cout << "Level could not be built\n";
