@@ -19,7 +19,11 @@ public:
     explicit DamageSystem(cyclone::real threshold = 3)
         : threshold(threshold) {
     }
-
+    void reset()
+    {
+        watched.clear();
+        pending.clear();
+    }
     void watch(EntityId id) { watched.push_back(id); }
     void setOnBreak(std::function<void()> callback) { onBreak = std::move(callback); }
     bool hasPending() const { return !pending.empty(); }
