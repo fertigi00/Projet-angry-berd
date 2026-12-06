@@ -131,7 +131,20 @@ void Game::Run()
 			cubeDamage.flush(scene);
 
 			if (currentState == STATE_GAME && ammunition == 0)
-				currentState = STATE_DEFEAT;
+			{
+				bool lastShotStopped = projectiles.empty();
+
+				if (!projectiles.empty())
+				{
+					const cyclone::Vector3 lastShotVelocity =
+						projectiles.back()->getBody()->getVelocity();
+					lastShotStopped = lastShotVelocity.squareMagnitude() <=
+						static_cast<cyclone::real>(0.01);
+				}
+
+				if (lastShotStopped)
+					currentState = STATE_DEFEAT;
+			}
 			// ---- 3D drawing ----
 			const ::Vector3 launcherPos = toRaylib(shot.origin);
 			const float length = shot.speed * 0.4f;
