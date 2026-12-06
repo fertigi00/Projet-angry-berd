@@ -45,6 +45,13 @@ void Game::Run()
 
 	if (!LevelBuilder::buildCage(scene, world, damage))
 		std::cout << "Cage could not be built\n";
+	auto resetLevel = [&]()
+		{
+			projectiles.clear();
+			damage.reset();
+			LevelBuilder::buildPillarCube(scene, world);   // clears the scene first
+			LevelBuilder::buildCage(scene, world, damage);
+		};
 
 	SetTargetFPS(60);
 	SetExitKey(KEY_NULL);        // ESC returns to the menu
@@ -70,6 +77,7 @@ void Game::Run()
 			{
 				if (menu.GetSelectedOption() == "Jouer")
 				{
+					resetLevel();
 					currentState = STATE_GAME;
 					DisableCursor();
 				}

@@ -56,7 +56,7 @@ public:
     PhysicsWorld& operator=(const PhysicsWorld&) = delete;
 
     void addListener(ICollisionListener* listener) { listeners.push_back(listener); }
-
+    void clearListeners() { listeners.clear(); }
     void add(cyclone::CollisionBox& box, EntityId id = EntityId{})
     {
         if (std::find(boxes.begin(), boxes.end(), &box) == boxes.end())
