@@ -6,6 +6,7 @@
 #include "raylib.h"
 #include "camera.h"
 #include "raylibconvert.h"
+#include "SceneObjects.h"
 #include <iostream>
 #include "StandardProjectile.h"
 #include "HeavyProjectile.h"
@@ -41,6 +42,9 @@ void Game::Run()
 	if (!LevelBuilder::buildPillarCube(scene, world))
 		std::cout << "Level could not be built\n";
 
+	if (!LevelBuilder::buildPillarCube(scene, world))
+		std::cout << "Level could not be built\n";
+
 	// >>> NEW: destructible cage <<<
 	DamageSystem damage(3.0f);
 	damage.setOnBreak([] { TraceLog(LOG_INFO, "cage broke"); });   // put your break sound here
@@ -72,6 +76,7 @@ void Game::Run()
 		BeginDrawing();
 		ClearBackground(RAYWHITE);
 
+		cam.update();
 		if (currentState == STATE_MENU)
 		{
 			menu.Update();
@@ -134,46 +139,6 @@ void Game::Run()
 			DrawSphere(tip, 0.1f, MAGENTA);
 
 			cam.End();
-			if (IsKeyPressed(KEY_ENTER)) {
-				if (menu.GetSelectedOption() == "Jouer") {
-					currentState = STATE_GAME; 
-
-		
-
-
-				}
-				else if (menu.GetSelectedOption() == "Quitter") {
-					break;
-				}
-		}
-		
-
-
-		
-		menu.Draw(screenWidth, screenHeight);
-		// end the frame and get ready for the next one  (display frame, poll input, etc...)
-		EndDrawing();
-		
-	}
-			else if (currentState == STATE_GAME) {
-				// Ici, on met la logique du jeu
-				if (IsKeyPressed(KEY_ESCAPE)) {
-					currentState = STATE_MENU; // Retour au menu
-				}
-				DisableCursor();
-				BeginDrawing();
-				cam.Begin();
-				for (const auto& p : projectiles) p->draw(); // Draw the projectiles
-				
-		DrawSphere(launcherPos, shot.projectileKind == ProjectileKind::Heavy ? 0.36f : 0.28f, shot.projectileKind == ProjectileKind::Heavy ? DARKPURPLE : BLUE);
-		DrawLine3D(launcherPos, tip, MAGENTA);
-		DrawSphere(tip, 0.1f, MAGENTA);
-				DrawPlane({ 0.0f, 0.0f, 0.0f }, { 20.0f, 20.0f }, GREEN);
-				DrawGrid(10, 1.0f);
-
-				scene.forEach([](EntityId, GameEntity& entity) { entity.draw(); });
-				
-				cam.End();
 
 			// ---- text ----
 			DrawRectangle(10, 10, 320, 93, Fade(SKYBLUE, 0.5f));
