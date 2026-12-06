@@ -42,5 +42,8 @@
     <ClInclude Include="PillarBlock.h" />
     <ClInclude Include="CubeBlock.h" />
     <ClInclude Include="LevelBuilder.h" />
+    <ClInclude Include="CageBlock.h" />
+    <ClInclude Include="DamageSystem.h" />
+    <ClInclude Include="CollisionEvents.h" />
   </ItemGroup>
 </Project>

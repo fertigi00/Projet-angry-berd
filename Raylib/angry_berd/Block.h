@@ -155,9 +155,35 @@ protected:
         box.halfSize = half;
         box.calculateInternals();
     }
+    
+    void setupStaticBox(const cyclone::Vector3& fullSize, const cyclone::Vector3& center)
+    {
+        const cyclone::Vector3 half = fullSize * static_cast<cyclone::real>(0.5);
+
+        body.setPosition(center);
+        body.setOrientation(1, 0, 0, 0);
+        body.setVelocity(0, 0, 0);
+        body.setRotation(0, 0, 0);
+        body.setInverseMass(0);
+
+        cyclone::Matrix3 noInertia;
+        noInertia.setDiagonal(0, 0, 0);
+        body.setInverseInertiaTensor(noInertia);
+
+        body.setDamping(1, 1);
+        body.setAcceleration(0, 0, 0);
+        body.setCanSleep(false);
+        body.setAwake(true);
+        body.clearAccumulators();
+        body.calculateDerivedData();
+
+        box.body = &body;
+        box.halfSize = half;
+        box.calculateInternals();
+    }
 
 public:
-    ~Block() override              // unregister before destruction
+    ~Block() override              
     {
         if (world) world->remove(box);
     }
@@ -167,13 +193,19 @@ public:
 
     virtual void configurePhysics() = 0;
 
-    void registerPhysics() override {}      // required by GameEntity
+    void registerPhysics() override {} 
 
-    void registerPhysics(PhysicsWorld& target)
+    void registerPhysics(PhysicsWorld& target, EntityId id = EntityId{})
+    {
+        unregisterPhysics();
+        world = &target;
+        world->add(box, id);
+    }
+
+    void unregisterPhysics()
     {
         if (world) world->remove(box);
-        world = &target;
-        world->add(box);
+        world = nullptr;
     }
 
     void draw() const override
