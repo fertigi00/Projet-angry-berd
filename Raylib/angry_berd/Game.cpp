@@ -13,6 +13,7 @@
 #include "Menus.h"
 #include "LevelBuilder.h"
 #include "TrajectoryPredictor.h"
+#include "DamageSystem.h"
 
 void Game::Run()
 {
@@ -36,6 +37,14 @@ void Game::Run()
 
 	if (!LevelBuilder::buildPillarCube(scene, world))
 		std::cout << "Level could not be built\n";
+
+	// >>> NEW: destructible cage <<<
+	DamageSystem damage(3.0f);
+	damage.setOnBreak([] { TraceLog(LOG_INFO, "cage broke"); });   // put your break sound here
+	world.addListener(&damage);
+
+	if (!LevelBuilder::buildCage(scene, world, damage))
+		std::cout << "Cage could not be built\n";
 
 	SetTargetFPS(60);
 	SetExitKey(KEY_NULL);        // ESC returns to the menu
@@ -92,7 +101,7 @@ void Game::Run()
 
 			// ---- physics, one fixed step ----
 			world.step(projectiles, static_cast<cyclone::real>(1.0 / 60.0));
-
+			damage.flush(scene);
 			// ---- 3D drawing ----
 			const ::Vector3 launcherPos = toRaylib(shot.origin);
 			const float length = shot.speed * 0.4f;

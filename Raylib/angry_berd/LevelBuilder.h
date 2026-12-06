@@ -4,6 +4,9 @@
 #include "CubeBlock.h"
 #include "PhysicsWorld.h"
 #include "SceneObjects.h"
+#include "DamageSystem.h"
+#include "CageBlock.h"
+
 
 class LevelBuilder
 {
@@ -20,6 +23,18 @@ public:
 
         static_cast<Block*>(scene.get(*pillar))->registerPhysics(world);
         static_cast<Block*>(scene.get(*cube))->registerPhysics(world);
+        return true;
+    }
+
+    template<typename Scene>
+    static bool buildCage(Scene& scene, PhysicsWorld& world, DamageSystem& damage)
+    {
+        const auto cage = scene.template createEntity<CageBlock>();
+        if (!cage)
+            return false;
+
+        static_cast<Block*>(scene.get(*cage))->registerPhysics(world, *cage);
+        damage.watch(*cage);
         return true;
     }
 };

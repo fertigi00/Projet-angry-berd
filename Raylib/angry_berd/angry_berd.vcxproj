@@ -160,9 +160,12 @@
   <ItemGroup>
     <ClInclude Include="Block.h" />
     <ClInclude Include="Bouton.h" />
+    <ClInclude Include="CageBlock.h" />
     <ClInclude Include="camera.h" />
     <ClInclude Include="Colision.h" />
+    <ClInclude Include="CollisionEvents.h" />
     <ClInclude Include="CubeBlock.h" />
+    <ClInclude Include="DamageSystem.h" />
     <ClInclude Include="EntityId.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Game.h" />
