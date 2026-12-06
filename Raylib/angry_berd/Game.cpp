@@ -26,6 +26,7 @@ void Game::Run()
 	Menu menu({ "Jouer", "Options", "Quitter" });
 	const int screenWidth = 800;
 	const int screenHeight = 450;
+	const int maxAmmunition = 5;
 
 	std::vector<std::unique_ptr<Projectile>> projectiles;
 	Colision collision;
@@ -38,17 +39,19 @@ void Game::Run()
 	// ---- create the level (once, before the loop) ----
 	PhysicsWorld world;          // declared first: must outlive the blocks
 	SceneObjects<64> scene;
-
-	if (!LevelBuilder::buildPillarCube(scene, world))
-		std::cout << "Level could not be built\n";
-
-	if (!LevelBuilder::buildPillarCube(scene, world))
-		std::cout << "Level could not be built\n";
+	int ammunition = maxAmmunition;
 
 	// >>> NEW: destructible cage <<<
 	DamageSystem damage(3.0f);
 	damage.setOnBreak([] { TraceLog(LOG_INFO, "cage broke"); });   // put your break sound here
 	world.addListener(&damage);
+
+	DamageSystem cubeDamage(3.0f);
+	cubeDamage.setOnBreak([&currentState] { currentState = STATE_VICTORY; });
+	world.addListener(&cubeDamage);
+
+	if (!LevelBuilder::buildPillarCube(scene, world, &cubeDamage))
+		std::cout << "Level could not be built\n";
 
 	if (!LevelBuilder::buildCage(scene, world, damage))
 		std::cout << "Cage could not be built\n";
@@ -56,7 +59,9 @@ void Game::Run()
 		{
 			projectiles.clear();
 			damage.reset();
-			LevelBuilder::buildPillarCube(scene, world);   // clears the scene first
+			cubeDamage.reset();
+			ammunition = maxAmmunition;
+			LevelBuilder::buildPillarCube(scene, world, &cubeDamage);   // clears the scene first
 			LevelBuilder::buildCage(scene, world, damage);
 		};
 
@@ -98,7 +103,7 @@ void Game::Run()
 
 			menu.Draw(screenWidth, screenHeight);
 		}
-		else
+		else if (currentState == STATE_GAME)
 		{
 			if (IsKeyPressed(KEY_ESCAPE))
 			{
@@ -109,15 +114,24 @@ void Game::Run()
 			// ---- shoot ----
 			if (input.isfirelive)
 			{
-				if (shot.projectileKind == ProjectileKind::Heavy)
-					projectiles.push_back(std::make_unique<HeavyProjectile>(shot));
-				else
-					projectiles.push_back(std::make_unique<StandardProjectile>(shot));
+				if (ammunition > 0)
+				{
+					if (shot.projectileKind == ProjectileKind::Heavy)
+						projectiles.push_back(std::make_unique<HeavyProjectile>(shot));
+					else
+						projectiles.push_back(std::make_unique<StandardProjectile>(shot));
+
+					--ammunition;
+				}
 			}
 
 			// ---- physics, one fixed step ----
 			world.step(projectiles, static_cast<cyclone::real>(1.0 / 60.0));
 			damage.flush(scene);
+			cubeDamage.flush(scene);
+
+			if (currentState == STATE_GAME && ammunition == 0)
+				currentState = STATE_DEFEAT;
 			// ---- 3D drawing ----
 			const ::Vector3 launcherPos = toRaylib(shot.origin);
 			const float length = shot.speed * 0.4f;
@@ -146,6 +160,20 @@ void Game::Run()
 			DrawText(TextFormat("Azimut    : %.1f deg", launcher.getYaw()), 10, 10, 20, DARKGRAY);
 			DrawText(TextFormat("Elevation : %.1f deg", launcher.getPitch()), 10, 34, 20, DARKGRAY);
 			DrawText(TextFormat("Vitesse   : %.1f m/s", launcher.getSpeed()), 10, 58, 20, DARKGRAY);
+			DrawText(TextFormat("Munitions : %d", ammunition), 10, 82, 20, DARKGRAY);
+		}
+		else
+		{
+			const char* title = currentState == STATE_VICTORY ? "VICTOIRE !" : "DEFAITE";
+			const Color titleColor = currentState == STATE_VICTORY ? GREEN : RED;
+			DrawText(title, screenWidth / 2 - MeasureText(title, 40) / 2, 150, 40, titleColor);
+			DrawText("Appuyez sur ENTREE pour revenir au menu", 190, 220, 20, DARKGRAY);
+
+			if (IsKeyPressed(KEY_ENTER))
+			{
+				currentState = STATE_MENU;
+				EnableCursor();
+			}
 		}
 
 		EndDrawing();

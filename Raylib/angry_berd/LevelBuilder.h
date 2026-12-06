@@ -12,7 +12,8 @@ class LevelBuilder
 {
 public:
     template<typename Scene>
-    static bool buildPillarCube(Scene& scene, PhysicsWorld& world)
+    static bool buildPillarCube(Scene& scene, PhysicsWorld& world,
+        DamageSystem* damage = nullptr)
     {
         scene.clear();
 
@@ -23,6 +24,10 @@ public:
 
         static_cast<Block*>(scene.get(*pillar))->registerPhysics(world);
         static_cast<Block*>(scene.get(*cube))->registerPhysics(world);
+
+        if (damage)
+            damage->watch(*cube);
+
         return true;
     }
 
