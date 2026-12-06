@@ -1,4 +1,8 @@
-#include "pch.h"
+damage.setOnBreak([&currentState]
+{
+    currentState = STATE_VICTORY;
+    TraceLog(LOG_INFO, "cage broke");
+});#include "pch.h"
 #include "Game.h"
 #include "test.h"
 #include "InputController.h"
@@ -43,14 +47,14 @@ void Game::Run()
 
 	// >>> NEW: destructible cage <<<
 	DamageSystem damage(3.0f);
-	damage.setOnBreak([] { TraceLog(LOG_INFO, "cage broke"); });   // put your break sound here
+	damage.setOnBreak([&currentState]
+		{
+			currentState = STATE_VICTORY;
+			TraceLog(LOG_INFO, "cage broke");
+		});
 	world.addListener(&damage);
 
-	DamageSystem cubeDamage(3.0f);
-	cubeDamage.setOnBreak([&currentState] { currentState = STATE_VICTORY; });
-	world.addListener(&cubeDamage);
-
-	if (!LevelBuilder::buildPillarCube(scene, world, &cubeDamage))
+	if (!LevelBuilder::buildPillarCube(scene, world))
 		std::cout << "Level could not be built\n";
 
 	if (!LevelBuilder::buildCage(scene, world, damage))
@@ -59,9 +63,8 @@ void Game::Run()
 		{
 			projectiles.clear();
 			damage.reset();
-			cubeDamage.reset();
 			ammunition = maxAmmunition;
-			LevelBuilder::buildPillarCube(scene, world, &cubeDamage);   // clears the scene first
+			LevelBuilder::buildPillarCube(scene, world);   // clears the scene first
 			LevelBuilder::buildCage(scene, world, damage);
 		};
 
@@ -128,7 +131,6 @@ void Game::Run()
 			// ---- physics, one fixed step ----
 			world.step(projectiles, static_cast<cyclone::real>(1.0 / 60.0));
 			damage.flush(scene);
-			cubeDamage.flush(scene);
 
 			if (currentState == STATE_GAME && ammunition == 0)
 			{
