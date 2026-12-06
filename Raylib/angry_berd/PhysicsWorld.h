@@ -6,6 +6,10 @@
 #include "../Cyclone/include/world.h"
 #include "Projectile.h"
 
+// defined in Block.h
+inline void collideBoxes(const cyclone::CollisionBox& one,
+    const cyclone::CollisionBox& two, cyclone::CollisionData& data);
+
 class PhysicsWorld
 {
     std::vector<cyclone::CollisionBox*> boxes;
@@ -59,7 +63,8 @@ public:
             if (data.hasMoreContacts())
                 Detector::boxAndHalfSpace(*boxes[i], ground, &data);
 
-            
+            for (std::size_t j = i + 1; j < boxes.size(); ++j)
+                collideBoxes(*boxes[i], *boxes[j], data);
 
             for (auto* sphere : spheres)
                 if (data.hasMoreContacts())
