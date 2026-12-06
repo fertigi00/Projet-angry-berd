@@ -1,8 +1,4 @@
-damage.setOnBreak([&currentState]
-{
-    currentState = STATE_VICTORY;
-    TraceLog(LOG_INFO, "cage broke");
-});#include "pch.h"
+#include "pch.h"
 #include "Game.h"
 #include "test.h"
 #include "InputController.h"
