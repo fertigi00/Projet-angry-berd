@@ -16,6 +16,7 @@
 #include "Colision.h"
 #include "Block.h"
 
+// :)
 void Game::Run()
 {
 	InputController inputController;
