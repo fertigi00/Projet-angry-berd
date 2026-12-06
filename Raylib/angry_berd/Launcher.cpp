@@ -2,15 +2,14 @@
 #include "pch.h"
 #include "Launcher.h"
 
-#include "../raylib-quickstart-main/src/resource_dir.h"
-
+#include "raymath.h"
 #include <algorithm>
 #include <cmath>
 
-namespace
+namespace RAT
 {
     constexpr float DEG_TO_RAD =
-        3.14159265358979323846f / 180.0f;
+        3.14159265358979323846f / 180.0f; // find ion the net
 
     constexpr float YAW_RATE = 60.0f;
     constexpr float PITCH_RATE = 60.0f;
@@ -22,13 +21,13 @@ void Launcher::aim(const LauncherInput& input, float deltaTime)
     deltaTime = std::max(deltaTime, 0.0f);
 
     // Update yaw
-    yaw += input.yawInput * YAW_RATE * deltaTime;
+    yaw += input.yawInput * RAT::YAW_RATE * deltaTime;
 
     // Update pitch
-    pitch += input.pitchInput * PITCH_RATE * deltaTime;
+    pitch += input.pitchInput * RAT::PITCH_RATE * deltaTime;
 
     // Update speed
-    speed += input.speedInput * SPEED_RATE * deltaTime;
+    speed += input.speedInput * RAT::SPEED_RATE * deltaTime;
 
     // Clamp values
     yaw = std::clamp(yaw, -30.0f, 30.0f);
@@ -45,8 +44,8 @@ void Launcher::aim(const LauncherInput& input, float deltaTime)
 
 cyclone::Vector3 Launcher::calculateDirection() const
 {
-    const float yawRadians = yaw * DEG_TO_RAD;
-    const float pitchRadians = pitch * DEG_TO_RAD;
+    const float yawRadians = yaw * RAT::DEG_TO_RAD;
+    const float pitchRadians = pitch * RAT::DEG_TO_RAD;
 
     cyclone::Vector3 direction;
 
@@ -58,8 +57,7 @@ cyclone::Vector3 Launcher::calculateDirection() const
     direction.z = std::sin(yawRadians) *
         std::cos(pitchRadians);
 
-    // Ensure normalized direction
-    return /*Vector3Normalize(*/direction/*)*/;
+	return direction;
 }
 
 ShotSettings Launcher::shotSettings() const
