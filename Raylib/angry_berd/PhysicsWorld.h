@@ -22,14 +22,14 @@ class PhysicsWorld
     std::vector<cyclone::CollisionBox*> boxes;
     std::vector<cyclone::Contact> contacts = std::vector<cyclone::Contact>(1024);
 
-    std::unordered_map<const cyclone::RigidBody*, EntityId> ids;   // body -> entity
+    std::unordered_map<const cyclone::RigidBody*, EntityId> entityByBody;   // body -> entity
     std::map<Pair, cyclone::real> touching;                        // pairs touching last step
     std::vector<ICollisionListener*> listeners;
 
-    EntityId idOf(const cyclone::RigidBody* body) const
+    EntityId entityOf(const cyclone::RigidBody* body) const
     {
-        const auto it = ids.find(body);
-        return it == ids.end() ? EntityId{} : it->second;
+        const auto it = entityByBody.find(body);
+        return it == entityByBody.end() ? EntityId{} : it->second;
     }
 
     static Pair makePair(const cyclone::RigidBody* a, const cyclone::RigidBody* b)
@@ -62,13 +62,13 @@ public:
         if (std::find(boxes.begin(), boxes.end(), &box) == boxes.end())
             boxes.push_back(&box);
         if (id.generation != 0)
-            ids[box.body] = id;
+            entityByBody[box.body] = id;
     }
 
     void remove(cyclone::CollisionBox& box)
     {
         std::erase(boxes, &box);
-        ids.erase(box.body);
+        entityByBody.erase(box.body);
         for (auto it = touching.begin(); it != touching.end();)
             it = (it->first.first == box.body || it->first.second == box.body)
             ? touching.erase(it) : std::next(it);
@@ -135,7 +135,7 @@ public:
             const cyclone::Contact& c = contacts[k];
             if (!c.body[0] || !c.body[1]) continue;             // ground contact
 
-            const EntityId a = idOf(c.body[0]), b = idOf(c.body[1]);
+            const EntityId a = entityOf(c.body[0]), b = entityOf(c.body[1]);
             if (a.generation == 0 && b.generation == 0) continue;
 
             const Pair key = makePair(c.body[0], c.body[1]);
